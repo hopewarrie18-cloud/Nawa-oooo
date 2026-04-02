@@ -4,35 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>We Need To Talk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #f4f4f4;
-            --text-color: #333;
+            --dark-bg: #1a1a1a;
+            --dark-text: #f0f0f0;
+            --light-bg: #fff0f0;
+            --light-text: #333;
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            overflow: hidden; /* Prevents scrollbars from floating hearts */
-            transition: background-color 0.5s ease;
+            overflow: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
         }
 
         .container {
             position: relative;
-            z-index: 10; /* Keeps text above floating emojis */
+            z-index: 10;
             max-width: 500px;
             padding: 40px;
             text-align: center;
-            background: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #2c2c2c;
             border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             margin: 20px;
+            transition: background 0.5s ease, border-color 0.5s ease;
         }
 
         .page {
@@ -52,14 +59,13 @@
         p {
             line-height: 1.6;
             font-size: 1.1rem;
-            color: #555;
         }
 
         button {
             margin-top: 30px;
             padding: 12px 25px;
-            background-color: #000;
-            color: #fff;
+            background-color: #f0f0f0;
+            color: #1a1a1a;
             border: none;
             border-radius: 5px;
             cursor: pointer;
@@ -69,14 +75,40 @@
 
         button:hover {
             transform: scale(1.05);
-            background-color: #333;
+            background-color: #e0e0e0;
         }
 
         /* Reveal Page Styles */
-        #page4 h1 {
+        .reveal-theme {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        .reveal-theme .container {
+            background: white;
+            border: 5px solid #ffcc00;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .reveal-theme #page4 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .reveal-theme #page4 h1 {
             color: #ff4757;
             font-size: 3.5rem;
             margin-bottom: 10px;
+        }
+
+        .reveal-theme #page4 p {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-weight: bold;
         }
 
         /* Floating Emoji Styling */
@@ -88,6 +120,7 @@
             pointer-events: none;
             z-index: 1;
             animation: floatUp 4s linear forwards;
+            opacity: 0;
         }
 
         @keyframes floatUp {
@@ -133,8 +166,9 @@
         <div id="page4" class="page">
             <h1>SIKE!!! 🤡</h1>
             <p>I totally got you, didn't I? <strong>Happy April Fool's!</strong></p>
-            <p>In all seriousness, I just want to thank you for always being an amazing friend. I wish you all the finer things in life, and I <strong>LOVE YOU!</strong></p>
+            <p>In all seriousness, I just want to thank you for always being an amazing friend. I wish you all the finer things in life, and I LOVE YOU!</p>
             <p style="font-size: 2rem;">❤️✨🥂</p>
+            <div class="signature">From Hope</div>
         </div>
     </div>
 
@@ -147,7 +181,8 @@
         }
 
         function reveal() {
-            document.body.style.backgroundColor = "#fff0f0";
+            // Apply the light theme to the body
+            document.body.classList.add('reveal-theme');
             nextPage(4);
             // Start the emoji shower
             setInterval(createHeart, 300);
@@ -157,18 +192,15 @@
             const heart = document.createElement('div');
             heart.classList.add('heart');
             
-            // Randomly pick a heart or sparkle emoji
             const emojis = ['❤️', '💖', '✨', '💕', '🥰'];
             heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
             
-            // Random position and size
             heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (Math.random() * 2 + 3) + "s"; // Between 3-5s
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
             heart.style.fontSize = (Math.random() * 1.5 + 1) + "rem";
             
             document.body.appendChild(heart);
 
-            // Remove element after animation ends to keep the page fast
             setTimeout(() => {
                 heart.remove();
             }, 5000);
