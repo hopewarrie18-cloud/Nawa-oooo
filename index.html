@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Need To Talk</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars from floating hearts */
+            transition: background-color 0.5s ease;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10; /* Keeps text above floating emojis */
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            margin: 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #333;
+        }
+
+        /* Reveal Page Styles */
+        #page4 h1 {
+            color: #ff4757;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Floating Emoji Styling */
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="page1" class="page active">
+            <h1>We need to talk.</h1>
+            <p>Hello friend... or should I even say that?</p>
+            <p>I can’t believe I’m even typing this, but having to hear about all of the weird things you said to her about me is so disappointing and appalling. I thought we had built something lasting.</p>
+            <p>Why didn’t you just speak to me directly? Anyways, all I’d say about this is...</p>
+            <button onclick="nextPage(2)">Continue</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h1>I'm actually speechless.</h1>
+            <p>I’ve been sitting here for an hour trying to wrap my head around it.</p>
+            <button onclick="nextPage(3)">Next</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h1>One last thing...</h1>
+            <p>Before I go, I just need you to know the absolute truth about how I feel.</p>
+            <button onclick="reveal()">View Final Message</button>
+        </div>
+
+        <div id="page4" class="page">
+            <h1>SIKE!!! 🤡</h1>
+            <p>I totally got you, didn't I? <strong>Happy April Fool's!</strong></p>
+            <p>In all seriousness, I just want to thank you for always being an amazing friend. I wish you all the finer things in life, and I <strong>LOVE YOU!</strong></p>
+            <p style="font-size: 2rem;">❤️✨🥂</p>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        function reveal() {
+            document.body.style.backgroundColor = "#fff0f0";
+            nextPage(4);
+            // Start the emoji shower
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Randomly pick a heart or sparkle emoji
+            const emojis = ['❤️', '💖', '✨', '💕', '🥰'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Random position and size
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 2 + 3) + "s"; // Between 3-5s
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + "rem";
+            
+            document.body.appendChild(heart);
+
+            // Remove element after animation ends to keep the page fast
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
